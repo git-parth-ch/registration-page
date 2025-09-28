@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" class="transition-colors duration-500">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Registration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <style>
+    .typewriter {
+      overflow: hidden;
+      border-right: 3px solid;
+      white-space: nowrap;
+      animation: typing 6s steps(100) 1 forwards, blink 1.0s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      100% { border-color: transparent; }
+    }
+  </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 min-h-screen flex flex-col items-center transition-colors duration-500">
+
+  <!-- Header with colored background and Dark Mode toggle -->
+  <header class="w-full bg-blue-600 dark:bg-blue-800 py-4 shadow-md mb-2 flex justify-between items-center px-6">
+    <h1 class="text-3xl font-bold text-white dark:text-white">Tech Summit 2025</h1>
+    <button id="toggleDark" class="bg-white dark:bg-gray-700 text-blue-600 dark:text-white px-4 py-1 rounded-lg shadow">
+      🌙 Dark Mode
+    </button>
+  </header>
+
+  <!-- Tagline line -->
+<p class="text-center text-gray-700 dark:text-gray-300 mt-2 mb-4 text-lg font-mono typewriter">
+  Join industry leaders for a day of cutting-edge insights, networking, and innovation. Reserve your spot today!
+</p>
+
+
+
+  <!-- Event Date -->
+  <p class="text-center text-gray-700 dark:text-gray-300 mb-6 text-lg">
+    📅 October 5, 2025
+  </p>
+
+  <!-- Registration Form Container -->
+  <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-md transition-colors duration-500">
+    
+    <!-- Register Now Heading -->
+<h2 class="text-2xl font-bold text-center text-gray-900 dark:text-gray-100 mb-6">
+  Register Now
+</h2>
+
+    <!-- Registration Form -->
+    <form id="regForm" class="space-y-4">
+      <div>
+        <label class="block text-gray-700 dark:text-gray-300">Name</label>
+        <input type="text" id="name" placeholder="Enter your full name"
+               class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white dark:border-gray-600" required>
+      </div>
+
+      <div>
+        <label class="block text-gray-700 dark:text-gray-300">Email</label>
+        <input type="email" id="email" placeholder="Enter your email address"
+               class="w-full p-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white dark:border-gray-600" required>
+      </div>
+
+      <button type="submit" class="w-full bg-blue-600 dark:bg-blue-700 text-white py-2 rounded-lg hover:bg-blue-700 dark:hover:bg-blue-800 transition">
+        Register
+      </button>
+    </form>
+
+    <!-- Motivational Quote -->
+    <p class="mt-6 text-center italic text-gray-600 dark:text-gray-300">
+      "Connect. Learn. Lead. Your journey begins here."
+    </p>
+  </div>
+
+  <!-- Success/Error Message below frame -->
+  <p id="msg" class="mt-4 text-center font-medium"></p>
+
+  <!-- View Registrations Link -->
+  <div class="text-center mt-6">
+    <a href="view.html" class="text-blue-600 dark:text-blue-400 hover:underline">View Registrations</a>
+  </div>
+
+  <script>
+    // Dark Mode Toggle
+    const toggleBtn = document.getElementById("toggleDark");
+    toggleBtn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      toggleBtn.textContent = document.documentElement.classList.contains("dark") ? "☀️ Light Mode" : "🌙 Dark Mode";
+    });
+
+    // Registration Form Handling
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const msg = document.getElementById("msg");
+
+      if (!name || !email) {
+        msg.textContent = "Both fields are required.";
+        msg.className = "text-red-500 mt-4";
+        return;
+      }
+
+      try {
+        const res = await fetch("http://localhost:3000/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email })
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          msg.textContent = data.message;
+          msg.className = "text-green-600 dark:text-green-400 mt-4";
+          document.getElementById("regForm").reset();
+        } else {
+          msg.textContent = data.message;
+          msg.className = "text-red-500 mt-4";
+        }
+      } catch (err) {
+        msg.textContent = "Server error. Try again later.";
+        msg.className = "text-red-500 mt-4";
+      }
+    });
+  </script>
+</body>
+</html>
