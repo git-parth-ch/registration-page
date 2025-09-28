@@ -34,7 +34,12 @@ app.post("/register", (req, res) => {
 
   const newEntry = { name, email, timestamp: new Date() };
 
-  let data = JSON.parse(fs.readFileSync(DATA_FILE));
+  let data = [];
+try {
+  data = JSON.parse(fs.readFileSync(DATA_FILE));
+} catch(err) {
+  data = [];
+}
   data.push(newEntry);
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2));
 
