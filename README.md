@@ -9,7 +9,6 @@ A simple **Event Registration web application** built with Node.js, Express, and
 - Registration page with **name and email** input  
 - View all registered participants  
 - **Dark mode** support  
-- **Tagline with typewriter effect**  
 - Responsive design using **Tailwind CSS**  
 
 ---
